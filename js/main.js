@@ -12,7 +12,7 @@
   var CICLO = 5000, N = OBRAS_H.length, pos = 0;
   var mesa = d.getElementById('mesa'), fichas = d.getElementById('fichas');
   var hE = d.getElementById('hE'), hD = d.getElementById('hD');
-  var fE1 = d.getElementById('fE1'), fE2 = d.getElementById('fE2'), fD1 = d.getElementById('fD1'), fD2 = d.getElementById('fD2');
+  var fE1 = d.getElementById('fE1');
   OBRAS_H.forEach(function (o) {
     o.e = new Image(); o.e.src = 'img/h/' + o.n + '-e.webp';
     o.d = new Image(); o.d.src = 'img/h/' + o.n + '-d.webp';
@@ -23,7 +23,7 @@
   }
   function montar(o) {
     hE.src = o.e.src; hE.alt = o.ae; hD.src = o.d.src; hD.alt = o.ad;
-    fE1.textContent = o.etapa; fE2.textContent = o.desc; fD1.textContent = o.tit; fD2.textContent = o.tipo;
+    fE1.textContent = o.etapa;
   }
 
   var trocando = false;
@@ -91,7 +91,7 @@
   /* lightbox */
   var lb = d.getElementById('lb'), lbImg = d.getElementById('lbImg'), lbCap = d.getElementById('lbCap'), at = 0, lista = [];
   function abrirLb(i) { lista = visiveis().map(function (el) { return +el.dataset.i; }); at = Math.max(0, lista.indexOf(i)); mostrar(); lb.hidden = false; d.body.style.overflow = 'hidden'; }
-  function mostrar() { var p = OBRAS[lista[at]]; lbImg.src = 'img/g/' + p.c + '.webp'; lbImg.alt = p.t + ', tatuagem de Ferna Tatua'; lbCap.textContent = p.t; }
+  function mostrar() { var p = OBRAS[lista[at]]; lbImg.src = 'img/g/' + p.c + '.webp'; lbImg.alt = p.t + ', tatuagem de Ferna Tatua'; lbCap.textContent = ''; }
   function passo(n) { at = (at + n + lista.length) % lista.length; mostrar(); }
   function fechar() { lb.hidden = true; d.body.style.overflow = ''; }
   grade.addEventListener('click', function (e) { var f = e.target.closest('.item'); if (f) abrirLb(+f.dataset.i); });

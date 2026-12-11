@@ -344,11 +344,7 @@ h2{font-weight:400;letter-spacing:.01em;text-wrap:balance}
 .fichas{display:grid;grid-template-columns:var(--sw) var(--sw);gap:clamp(28px,4.4vw,72px);--sw:min(calc((100svh - 500px)/1.22),27vw,400px);
   transition:opacity .4s cubic-bezier(.16,.84,.32,1)}
 .fichas.troca{opacity:0;transition-duration:.25s}
-.ficha-h{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.ficha-h dt{font:500 12px/1 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--verm)}
-.ficha-h dd{margin:0;font:400 15px/1.25 var(--sans);color:var(--texto2)}
-.ficha-h dd.f-tit{font:400 clamp(20px,1.7vw,26px)/1.05 var(--serif);color:var(--osso)}
-.ficha-h:first-child dd{font:400 clamp(20px,1.7vw,26px)/1.05 var(--serif);color:var(--osso)}
+.ficha-h{margin:0;text-align:center;font:500 13px/1 var(--cond);letter-spacing:.26em;text-transform:uppercase;color:var(--verm)}
 
 .h-base{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .h-frase{margin:0;font:500 14px/1.3 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--texto2)}
@@ -373,8 +369,7 @@ h2{font-weight:400;letter-spacing:.01em;text-wrap:balance}
   .mesa.fora .folha-e{transform:translate(-9%,-14%) rotate(-12deg)}
   .mesa.fora .folha-d{transform:translate(6%,-10%) rotate(8deg)}
   .fichas{--sw:auto;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,360px)}
-  .ficha-h dd.f-tit,.ficha-h:first-child dd{font-size:19px}
-  .ficha-h dd{font-size:13px}
+  .ficha-h{font-size:12px}
   .h-frase{font-size:12px;letter-spacing:.16em}
   .hero .bts{flex-direction:column;width:min(100%,360px)}
   .hero .bts .bt{width:100%}
@@ -384,10 +379,16 @@ h2{font-weight:400;letter-spacing:.01em;text-wrap:balance}
   .h-chapeu,.h-frase{display:none}
   .h-nome{font-size:clamp(32px,5vw,52px)}
   .mesa,.fichas{--sw:calc((100svh - 250px)/1.22)}
-  .ficha-h dd{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .h-ceu{animation:none}
   .folha,.fichas{transition:none}
   .h-topo,.h-base{opacity:1;transform:none}
 }
+
+/* ===== adorno: a andorinha do flash dela, sutil ao fundo das seções ===== */
+.sec{position:relative;isolation:isolate}
+.sec>.ando{position:absolute;z-index:-1;top:clamp(20px,4vw,56px);width:clamp(150px,17vw,280px);height:auto;opacity:.16;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ando-d{right:clamp(8px,4vw,72px);transform:rotate(-8deg)}
+.ando-e{left:clamp(8px,4vw,72px);transform:scaleX(-1) rotate(-8deg)}
+@media (max-width:700px){.sec>.ando{width:96px;top:14px;opacity:.13}.ando-d{right:6px}.ando-e{left:6px}}
